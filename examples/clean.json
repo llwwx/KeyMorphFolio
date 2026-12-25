@@ -1,0 +1,30 @@
+{
+  "source": {
+    "module.fc.weight": {
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "float32"
+    }
+  },
+  "target": {
+    "head.weight": {
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "float32"
+    }
+  },
+  "rules": [
+    {
+      "from": "module.",
+      "to": ""
+    },
+    {
+      "from": "module.fc.",
+      "to": "head."
+    }
+  ]
+}
