@@ -1,31 +1,52 @@
-# KeyMorphFolio
+<div align="center">
+
+<img src="assets/banner.svg" alt="KeyMorphFolio · Plan a collision-free checkpoint key migration without deserializing weights." width="100%">
 
 **Plan a collision-free checkpoint key migration without deserializing weights.**
 
-![Actual fixture results](assets/demo.svg)
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
-[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/KeyMorphFolio/actions/workflows/ci.yml)
 
-## Why
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-Apply explicit prefix substitutions using longest matching prefix, then check exact target name, shape and dtype; never guess based on shape. Detect collisions, missing targets and unused sources.
+</div>
+
+## Why KeyMorphFolio?
+
+- Two prefixes map to one key.
+- A renamed parameter changes shape.
+- A target receives no source tensor.
+
+<img src="assets/concept.svg" alt="Compare clean and flagged examples · errors" width="100%">
 
 ## Quick start
 
-Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
+Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
 ```bash
+python keymorphfolio.py examples/clean.json
 python -m pip install .
-keymorphfolio examples/clean.json
-keymorphfolio examples/flagged.json --json
+keymorphfolio examples/clean.json --json
 ```
 
-Or run without installing: `python keymorphfolio.py examples/clean.json`.
+The next command intentionally exits with code 1. Inspect the report to see why the example needs review.
 
-## Input contract
+```bash
+keymorphfolio examples/flagged.json
+```
 
-source and target: mapping key to {shape:[nonnegative ints],dtype:str}; rules: {from,to} prefix strings (one transformation only). Target coverage and source usage both required. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
-The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+<img src="assets/demo.svg" alt="KeyMorphFolio terminal output for both fixtures, exit codes 0 and 1" width="100%">
+
+## How it works
+
+Apply explicit prefix substitutions using longest matching prefix, then check exact target name, shape and dtype; never guess based on shape. Detect collisions, missing targets and unused sources.
+
+## Integration
+
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
 
 ```python
 import json
@@ -33,44 +54,88 @@ from pathlib import Path
 from keymorphfolio import analyze
 
 path = Path("examples/clean.json")
-result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
-print(result["summary"])
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["target"]["head.weight"]["shape"][0] = 9
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
 ```
 
-## Real outputs (synthetic inputs)
+Expected summary
 
-### Clean fixture
+```json
+{
+  "mapped": 0,
+  "errors": 1,
+  "unmapped_targets": 1
+}
+```
+
+### CI check
+
+After installation, use a passing fixture for the job and save the JSON for inspection. Replace the path with your input to enforce the same check.
+
+```bash
+keymorphfolio examples/clean.json --json > report.json
+```
+
+## Input and output
+
+source and target: mapping key to {shape:[nonnegative ints],dtype:str}; rules: {from,to} prefix strings (one transformation only). Target coverage and source usage both required.
+
+The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
+
+| Input field | clean | flagged |
+| --- | --- | --- |
+| `source` | object (1) | object (2) |
+| `target` | object (1) | object (1) |
+| `rules` | array (2) | array (1) |
+
+The report contains `schema_version`, a boolean `ok`, measures in `summary` and supporting evidence in `details`.
+
+| Summary field | clean | flagged |
+| --- | --- | --- |
+| `mapped` | `1` | `0` |
+| `errors` | `0` | `1` |
+| `unmapped_targets` | `0` | `1` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## CLI reference
 
 ```text
-mapped: 1
-errors: 0
-unmapped_targets: 0
-exit: 0
-```
-### Flagged fixture
-
-```text
-mapped: 0
-errors: 1
-unmapped_targets: 1
-exit: 1
+keymorphfolio [-h] [--version] [--json] input
 ```
 
+Use `--json` for structured output, `--version` for the installed version and `-h` for help.
 
-Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
-Use `--json` for automation; reports are also committed in `examples/`.
+| Exit | Meaning |
+| ---: | --- |
+| 0 | The input passed the configured check. |
+| 1 | A valid input needs review. Inspect `details`. |
+| 2 | Usage or input error. Read stderr before retrying. |
 
-## Limits
+## Scope and limits
 
 Metadata only; no checkpoint loading or mutation. Prefix rules are literal strings (include a dot for module boundaries). Does not prove semantic equivalence.
 
 ## Development
 
+The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
+
 ```bash
-python -m unittest discover -s tests -v
-python -m pip install build
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
 python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
 ```
 
-The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
-No remote services or physical devices are required. Licensed 0BSD.
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[Zero-Clause BSD (0BSD)](LICENSE)
