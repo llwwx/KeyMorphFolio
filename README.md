@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="KeyMorphFolio · Plan a collision-free checkpoint key migration without deserializing weights." width="100%">
+<img src="assets/banner.svg" alt="KeyMorphFolio · Six position markers illustrate the transpose from two rows to three" width="100%">
 
-**Plan a collision-free checkpoint key migration without deserializing weights.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Check checkpoint key renames, axis permutations, shapes and dtypes from metadata before touching model weights.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/KeyMorphFolio/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A new output head may expect its input axis on the other side. Verify the rename and the intended axis order together before writing a conversion script.
 
 ## One minute · A renamed head also needs a transpose
 
@@ -30,13 +30,17 @@ python keymorphfolio.py examples/transpose_head.json --json
 
 Each target axis names one zero-based source axis. List all axes exactly once, keyed by the original source name. Longest-prefix renaming and collision checks are unchanged. The resulting shape and dtype must both match. The plan records `permute` even for a square matrix. This checks declared metadata only and never opens a checkpoint.
 
+<img src="assets/demo.svg" alt="transpose_head.json · KeyMorphFolio terminal output and exit 0" width="100%">
+
 ## Why KeyMorphFolio?
 
 - Two prefixes map to one key.
 - A renamed parameter changes shape.
 - A target receives no source tensor.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · errors" width="100%">
+<img src="assets/concept.svg" alt="Six position markers illustrate the transpose from two rows to three" width="100%">
+
+The letters track **positions** through the transpose. `[1, 0]` exchanges the two axes while `float32` stays fixed. The report describes a plan without reading or writing any weights.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 keymorphfolio examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="KeyMorphFolio terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -139,6 +141,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Include a trailing dot for a module boundary. For example, `head.` matches `head.weight` but leaves `header.weight` alone. The checker never guesses matches from shape, loads weights or modifies a checkpoint. Matching metadata cannot prove semantic equivalence.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

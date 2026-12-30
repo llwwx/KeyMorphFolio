@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>KeyMorphFolio · 两个前缀映射到同一键。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">两个前缀映射到同一键。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">errors</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">mapped</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmapped_targets</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">errors</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">mapped</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unmapped_targets</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">六个位置标记展示矩阵从两行转为三行的变化</title>
+<desc id="desc">字母仅表示元素位置。'[1, 0]' 交换两条轴，'float32' 类型保持不变。报告只描述计划，不读取或写入权重。</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f6f7fc"/>
+<text x="68" y="53" font-size="21" fill="#1c2340" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">module.fc.weight</text>
+<text x="900" y="53" font-size="21" fill="#1c2340" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">head.weight</text>
+<rect x="73" y="108" width="66" height="66" rx="5" fill="#d6cbff"/>
+<text x="106.5" y="147.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">a</text>
+<rect x="144" y="108" width="66" height="66" rx="5" fill="#d6cbff"/>
+<text x="177.5" y="147.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">b</text>
+<rect x="215" y="108" width="66" height="66" rx="5" fill="#d6cbff"/>
+<text x="248.5" y="147.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">c</text>
+<rect x="73" y="179" width="66" height="66" rx="5" fill="#a9eddd"/>
+<text x="106.5" y="218.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">d</text>
+<rect x="144" y="179" width="66" height="66" rx="5" fill="#a9eddd"/>
+<text x="177.5" y="218.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">e</text>
+<rect x="215" y="179" width="66" height="66" rx="5" fill="#a9eddd"/>
+<text x="248.5" y="218.5" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">f</text>
+<rect x="710" y="80" width="57" height="57" rx="5" fill="#d6cbff"/>
+<text x="739" y="115" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">a</text>
+<rect x="710" y="142" width="57" height="57" rx="5" fill="#d6cbff"/>
+<text x="739" y="177" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">b</text>
+<rect x="710" y="204" width="57" height="57" rx="5" fill="#d6cbff"/>
+<text x="739" y="239" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">c</text>
+<rect x="772" y="80" width="57" height="57" rx="5" fill="#a9eddd"/>
+<text x="801" y="115" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">d</text>
+<rect x="772" y="142" width="57" height="57" rx="5" fill="#a9eddd"/>
+<text x="801" y="177" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">e</text>
+<rect x="772" y="204" width="57" height="57" rx="5" fill="#a9eddd"/>
+<text x="801" y="239" font-size="22" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">f</text>
+<text x="175" y="304" font-size="21" fill="#474182" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">[2, 3]</text>
+<text x="774" y="304" font-size="21" fill="#474182" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">[3, 2]</text>
+<text x="491" y="146" font-size="21" fill="#1c2340" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">permute [1, 0]</text>
+<path d="M343 184L635 184" fill="none" stroke="#474182" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M627 190L635 184L627 178" fill="none" stroke="#474182" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="491" y="224" font-size="20" fill="#474182" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">float32</text>
 </svg>

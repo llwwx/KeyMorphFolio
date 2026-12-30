@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="KeyMorphFolio · 检查点参数名称与形状/类型的无碰撞迁移计划，不读取 pickle" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="KeyMorphFolio · 六个位置标记展示矩阵从两行转为三行的变化" width="100%">
 
-**检查点参数名称与形状/类型的无碰撞迁移计划，不读取 pickle**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**在读取权重前，根据元数据核对检查点键名映射、轴置换、形状和数据类型。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/KeyMorphFolio/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+新版输出头可能调整输入轴的位置。编写权重转换脚本前，可一次核对重命名和预期轴顺序。
 
 ## 一分钟上手 · 分类头改名时还需要转置
 
@@ -30,13 +30,17 @@ python keymorphfolio.py examples/transpose_head.json --json
 
 按目标轴顺序填写从 0 开始的源轴编号，每个源轴恰好出现一次。映射以原始源键命名，保留最长前缀改名和冲突检查。置换后的形状及数据类型必须同时匹配。即使是方阵，计划也会保留明确给出的 `permute`。只检查声明的元数据，不打开检查点文件。
 
+<img src="assets/demo.zh-CN.svg" alt="transpose_head.json 的终端结果及退出码 0" width="100%">
+
 ## 为什么用 KeyMorphFolio
 
 - 两个前缀映射到同一键。
 - 改名后参数形状不同。
 - 目标缺少来源张量。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · errors" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="六个位置标记展示矩阵从两行转为三行的变化" width="100%">
+
+字母仅表示**元素位置**。`[1, 0]` 交换两条轴，`float32` 类型保持不变。报告只描述计划，不读取或写入权重。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ keymorphfolio examples/clean.json --json
 ```bash
 keymorphfolio examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="KeyMorphFolio 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -139,6 +141,8 @@ keymorphfolio [-h] [--version] [--json] input
 要限定模块边界，请在前缀末尾保留点号。例如 `head.` 匹配 `head.weight`，不会匹配 `header.weight`。工具不按形状猜测映射，不加载权重或修改检查点。元数据一致无法证明语义等价。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
