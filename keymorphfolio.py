@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Plan a collision-free checkpoint key migration without deserializing weights."""
 
 from __future__ import annotations
 
@@ -51,6 +51,23 @@ PROJECT = "KeyMorphFolio"
 TAGLINE = "Plan a collision-free checkpoint key migration without deserializing weights."
 
 
+def _permutations(data, source):
+    """Validate explicit target-axis to source-axis mappings before planning renames."""
+    transforms = data.get("permutations", {})
+    if not isinstance(transforms, dict) or transforms.keys() - source.keys():
+        raise ValueError("permutations must be keyed by existing source names")
+    for name, axes in transforms.items():
+        rank = len(source[name]["shape"])
+        if (
+            not isinstance(axes, list)
+            or len(axes) != rank
+            or any(type(i) is not int for i in axes)
+            or sorted(axes) != list(range(rank))
+        ):
+            raise ValueError(f"invalid axis permutation for {name}")
+    return transforms
+
+
 def analyze(data, base_dir):
     def manifest(key):
         m = data[key]
@@ -79,6 +96,7 @@ def analyze(data, base_dir):
         if not isinstance(a, str) or not a or a in rules or not isinstance(b, str):
             raise ValueError("invalid prefix rule")
         rules[a] = b
+    transforms = _permutations(data, src)
     grouped = {}
     for k in sorted(src):
         p = max((a for a in rules if k.startswith(a)), key=len, default=None)
@@ -94,10 +112,19 @@ def analyze(data, base_dir):
         if d not in dst:
             errors.append({"target": d, "sources": ks, "reason": "unmatched_source"})
             continue
-        if any(src[k][f] != dst[d][f] for f in ("shape", "dtype")):
-            errors.append({"target": d, "sources": ks, "reason": "metadata_mismatch"})
+        shape = src[k]["shape"]
+        if k in transforms:
+            shape = [shape[i] for i in transforms[k]]
+        if shape != dst[d]["shape"] or src[k]["dtype"] != dst[d]["dtype"]:
+            error = {"target": d, "sources": ks, "reason": "metadata_mismatch"}
+            if k in transforms:
+                error.update(permuted_shape=shape, target_shape=list(dst[d]["shape"]))
+            errors.append(error)
             continue
-        plan.append({"source": k, "target": d})
+        item = {"source": k, "target": d}
+        if k in transforms:
+            item["permute"] = list(transforms[k])
+        plan.append(item)
     missing = sorted(set(dst) - {x["target"] for x in plan})
     return report(
         not errors and not missing,
@@ -122,7 +149,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

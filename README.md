@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · A renamed head also needs a transpose
+
+The source `module.fc.weight` has shape [2,3]. Its destination `head.weight` expects [3,2]. Add `"permutations":{"module.fc.weight":[1,0]}` to describe the required transpose explicitly.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python keymorphfolio.py examples/transpose_head.json --json
+```
+
+[Input](examples/transpose_head.json) · [Full report](examples/transpose_head.report.json) · Exit `0` · `details.plan[0]`
+
+```json
+{"source": "module.fc.weight", "target": "head.weight", "permute": [1, 0]}
+```
+
+Each target axis names one zero-based source axis. List all axes exactly once, keyed by the original source name. Longest-prefix renaming and collision checks are unchanged. The resulting shape and dtype must both match. The plan records `permute` even for a square matrix. This checks declared metadata only and never opens a checkpoint.
+
 ## Why KeyMorphFolio?
 
 - Two prefixes map to one key.

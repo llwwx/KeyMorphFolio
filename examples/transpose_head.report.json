@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "mapped": 1,
+    "errors": 0,
+    "unmapped_targets": 0
+  },
+  "details": {
+    "plan": [
+      {
+        "source": "module.fc.weight",
+        "target": "head.weight",
+        "permute": [
+          1,
+          0
+        ]
+      }
+    ],
+    "errors": [],
+    "unmapped_targets": []
+  }
+}

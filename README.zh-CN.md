@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 分类头改名时还需要转置
+
+源键 `module.fc.weight` 的形状是 [2,3]，目标 `head.weight` 要求 [3,2]。加入 `"permutations":{"module.fc.weight":[1,0]}` 明确声明转置。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python keymorphfolio.py examples/transpose_head.json --json
+```
+
+[完整输入](examples/transpose_head.json) · [完整报告](examples/transpose_head.report.json) · 退出码 `0` · `details.plan[0]`
+
+```json
+{"source": "module.fc.weight", "target": "head.weight", "permute": [1, 0]}
+```
+
+按目标轴顺序填写从 0 开始的源轴编号，每个源轴恰好出现一次。映射以原始源键命名，保留最长前缀改名和冲突检查。置换后的形状及数据类型必须同时匹配。即使是方阵，计划也会保留明确给出的 `permute`。只检查声明的元数据，不打开检查点文件。
+
 ## 为什么用 KeyMorphFolio
 
 - 两个前缀映射到同一键。
