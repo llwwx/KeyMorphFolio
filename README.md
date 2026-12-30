@@ -58,7 +58,7 @@ keymorphfolio examples/flagged.json
 
 ## How it works
 
-Apply explicit prefix substitutions using longest matching prefix, then check exact target name, shape and dtype; never guess based on shape. Detect collisions, missing targets and unused sources.
+Apply the longest matching literal prefix once. A key without a matching prefix keeps its name. Require a one-to-one match covering every source and target, with exact destination name, resulting shape and dtype. Collisions and missing or unused entries fail the check.
 
 ## Integration
 
@@ -100,7 +100,7 @@ keymorphfolio examples/clean.json --json > report.json
 
 ## Input and output
 
-source and target: mapping key to {shape:[nonnegative ints],dtype:str}; rules: {from,to} prefix strings (one transformation only). Target coverage and source usage both required.
+Nonempty `source` and `target` objects map tensor names to `shape` arrays of integers from 0 to 10¹² and nonempty `dtype` strings. In `rules` each `from` is a unique nonempty string. The replacement `to` may be empty to strip a prefix.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -136,7 +136,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Metadata only; no checkpoint loading or mutation. Prefix rules are literal strings (include a dot for module boundaries). Does not prove semantic equivalence.
+Include a trailing dot for a module boundary. For example, `head.` matches `head.weight` but leaves `header.weight` alone. The checker never guesses matches from shape, loads weights or modifies a checkpoint. Matching metadata cannot prove semantic equivalence.
 
 ## Development
 

@@ -58,7 +58,7 @@ keymorphfolio examples/flagged.json
 
 ## 工作原理
 
-source 与 target 把名称映射到 shape 和 dtype。rules 用 from 与 to 定义前缀，单个键只转换一次。核对来源使用、目标覆盖和形状类型。
+每个键只替换一次最长匹配的字面前缀，未命中的键保留原名。全部来源和目标必须一一覆盖，目标名、变换后的形状和数据类型均需完全一致。发生冲突、目标缺失或来源未使用都会失败。
 
 ## 集成示例
 
@@ -100,7 +100,7 @@ keymorphfolio examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+非空对象 `source` 与 `target` 按张量名给出 `shape` 数组和非空字符串 `dtype`。形状各维为 0 至 10¹² 的整数。`rules` 中每个 `from` 都是唯一非空字符串。`to` 可为空字符串，表示删除前缀。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -136,7 +136,7 @@ keymorphfolio [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅处理元数据，不反序列化模型。
+要限定模块边界，请在前缀末尾保留点号。例如 `head.` 匹配 `head.weight`，不会匹配 `header.weight`。工具不按形状猜测映射，不加载权重或修改检查点。元数据一致无法证明语义等价。
 
 ## 开发验证
 
